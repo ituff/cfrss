@@ -8,6 +8,7 @@ import { deviceMiddleware } from './middleware/device';
 import { errorHandler } from './middleware/errorHandler';
 import { handleGetTheme, handleSetTheme, handleGetLanguage, handleSetLanguage } from './handlers/config';
 import { handleGetVersion } from './handlers/version';
+import { handleGetAbout } from './handlers/about';
 import { handleChangePassword, handleResetPassword, handleGetPasswordStatus } from './handlers/auth';
 import { handleListCategories, handleCreateCategory, handleRenameCategory, handleDeleteCategory } from './handlers/categories';
 import {
@@ -62,6 +63,7 @@ app.use('*', deviceMiddleware());
 
 // --- Meta ---
 app.get('/api/version', handleGetVersion);
+app.get('/api/about', handleGetAbout);
 
 // --- Subscription Management ---
 app.get('/api/subscriptions', handleListSubscriptions);

@@ -2,10 +2,12 @@ name = "cfrss"
 main = "src/index.ts"
 compatibility_date = "2024-12-30"
 
-# 自定义域名（本地部署配置，按需改成自己的域名；不需要可整段删除）
-routes = [
-  { pattern = "rss.example.com", custom_domain = true }
-]
+# 自定义域名：一键部署先用 <name>.<subdomain>.workers.dev，部署完成后在
+# Worker → Settings → Domains & Routes 里绑定自己的域名即可。
+# 手动部署（wrangler deploy）时可取消下面两行注释并换成自己的域名。
+# routes = [
+#   { pattern = "rss.example.com", custom_domain = true }
+# ]
 
 # ===== 定时任务：每小时整点自动抓取订阅新文章（新文章以未读状态呈现） =====
 [triggers]
@@ -14,10 +16,6 @@ crons = ["0 * * * *"]
 [vars]
 # 每次定时任务最多刷新的订阅数（免费版 10ms CPU 限制，超出部分按最旧优先在后续小时轮转）
 CRON_MAX_FEEDS = "10"
-
-# ===== 版本信息：由平台在每次部署时填充，设置页据此显示线上版本与部署时间 =====
-[version_metadata]
-binding = "CF_VERSION_METADATA"
 
 [assets]
 directory = "./public"

@@ -836,3 +836,29 @@ export interface ServerVersion {
 export async function getServerVersion(): Promise<ServerVersion> {
   return apiRequest<ServerVersion>('GET', '/api/version');
 }
+
+export interface LatestVersionInfo {
+  /** Normalized version, e.g. "0.2.0". */
+  version: string;
+  /** Link to the release / repository for that version. */
+  url: string;
+  /** ISO 8601 publish time when the source provides one. */
+  publishedAt: string | null;
+}
+
+export interface AboutInfo {
+  /** Version declared in the deployed repository's package.json. */
+  currentVersion: string;
+  /** Newest version found on GitHub, or null when unavailable. */
+  latest: LatestVersionInfo | null;
+  /** True when latest is numerically newer than current; null when unknown. */
+  updateAvailable: boolean | null;
+}
+
+/**
+ * Read the About panel data: installed version and the latest version on GitHub.
+ * The server performs the GitHub lookup so the browser never hits its rate limit.
+ */
+export async function getAboutInfo(): Promise<AboutInfo> {
+  return apiRequest<AboutInfo>('GET', '/api/about');
+}

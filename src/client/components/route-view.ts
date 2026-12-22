@@ -21,6 +21,7 @@ import { GitHubConfigPanel } from './settings/GitHubConfigPanel.js';
 import { TTSConfigPanel } from './settings/TTSConfigPanel.js';
 import { PasswordPanel } from './settings/PasswordPanel.js';
 import { VersionInfo } from './settings/VersionInfo.js';
+import { AboutPanel } from './settings/AboutPanel.js';
 
 interface Mountable {
   destroy(): void;
@@ -206,6 +207,7 @@ export class RouteView {
       { icon: '🐙', titleKey: 'github_config', descKey: 'settings_github_desc', component: new GitHubConfigPanel() },
       { icon: '🔒', titleKey: 'password', descKey: 'settings_password_desc', component: new PasswordPanel() },
       { icon: '🏷️', titleKey: 'version', descKey: 'settings_version_desc', component: new VersionInfo() },
+      { icon: 'ℹ️', titleKey: 'about', descKey: 'settings_about_desc', component: new AboutPanel() },
     ];
 
     const wrap = document.createElement('div');

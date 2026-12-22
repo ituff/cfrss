@@ -2455,6 +2455,115 @@ body.listen-active .layout-mobile .pane-main {
   color: var(--color-text-muted);
 }
 
+/* About panel — author, project link, license, version check and WeChat QR */
+.about-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.about-panel__hint {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.about-panel__row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.about-panel__key {
+  flex: none;
+  min-width: 96px;
+  color: var(--color-text-secondary);
+}
+
+.about-panel__value {
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--color-text-primary);
+  word-break: break-word;
+}
+
+.about-panel__value--mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+}
+
+.about-panel__link {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.about-panel__link:hover {
+  text-decoration: underline;
+}
+
+.about-panel__badge {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.about-panel__badge--ok {
+  color: var(--color-success);
+  background-color: var(--color-success-bg);
+}
+
+.about-panel__badge--new {
+  color: var(--color-accent);
+  background-color: var(--color-accent-soft);
+}
+
+.about-panel__wechat {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+}
+
+.about-panel__qrcode {
+  flex: none;
+  width: 132px;
+  height: 132px;
+  padding: 6px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  /* QR codes must stay dark-on-light to scan, including in dark themes. */
+  background-color: #ffffff;
+}
+
+.about-panel__wechat-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.about-panel__wechat-desc {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 480px) {
+  .about-panel__row {
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+
 /* Form controls inside settings */
 .settings-section input[type="text"],
 .settings-section input[type="password"],
